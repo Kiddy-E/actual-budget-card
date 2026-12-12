@@ -6,6 +6,11 @@ les totaux du mois (budgétisé / dépensé / solde) et des groupes.
 
 *Lovelace card for the `ha-actualbudget` integration: auto-discovers budget categories and shows progress bars, totals and groups.*
 
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Kiddy-E/actual-budget-card/main/images/preview-fill.png" alt="Actual Budget Card : barres qui se remplissent" width="420">
+  <img src="https://raw.githubusercontent.com/Kiddy-E/actual-budget-card/main/images/preview-drain.png" alt="Actual Budget Card : barres qui se vident" width="420">
+</p>
+
 ## Installation (HACS)
 
 1. HACS → ⋮ → **Dépôts personnalisés** → URL de ce dépôt, type **Tableau de bord (Dashboard)**.
