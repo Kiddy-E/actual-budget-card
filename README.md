@@ -13,7 +13,7 @@ les totaux du mois (budgétisé / dépensé / solde) et des groupes.
 
 ## Utilisation
 
-Ajouter une carte → **Actual Budget Card** → choisir l'appareil Actual Budget dans l'éditeur visuel. C'est tout.
+Ajouter une carte → **Actual Budget Card** → choisir l'**instance** Actual Budget dans l'éditeur visuel (utile si vous en avez plusieurs). Tout le reste se règle dans l'éditeur, y compris le nom, la couleur et l'icône de chaque catégorie.
 
 ```yaml
 type: custom:actual-budget-card
@@ -25,31 +25,39 @@ title: Nos budgets
 | Option | Défaut | Description |
 |---|---|---|
 | `title` | — | Titre de la carte |
-| `device_id` | tous | Appareil Actual Budget (sélecteur dans l'éditeur) |
+| `instance` | toutes | Instance Actual Budget (préfixe des entités, ex. `actualbudget`) |
 | `columns` | `2` | Nombre de colonnes (1 à 4) |
+| `item_height` | `48` | Hauteur minimale d'une catégorie, en pixels |
+| `display` | `[spent, budgeted, left]` | Informations affichées : `spent` (dépensé), `budgeted` (alloué du mois), `available` (alloué + report), `left` (restant), `percent` |
+| `show_labels` | `false` | Libellés complets (« Dépensé 12.00 € · Restant … ») |
+| `bar_direction` | `fill` | `fill` : la barre se remplit avec les dépenses. `drain` : elle se vide avec ce qu'il reste |
+| `bar_color_mode` | `category` | `category` (couleur de la catégorie) ou `status` (vert / orange / rouge) |
+| `budget_source` | `available` | Base de la barre : `available` (alloué + report des mois précédents) ou `budgeted` (budget du mois seul) |
+| `overspent_color` | `red` | Couleur de la barre en cas de dépassement |
 | `show_totals` | `true` | Pastilles Budgétisé / Dépensé / Solde |
+| `show_icon` | `true` | Afficher les icônes |
 | `decimals` | `2` | Nombre de décimales |
 | `decimal_separator` | `.` | Séparateur décimal (`,` pour la virgule) |
 | `currency` | unité du capteur | Symbole affiché |
-| `bar_color_mode` | `category` | `category` (couleur de la catégorie) ou `status` (vert / orange / rouge) |
-| `budget_source` | `amount` | `amount` (budget + report) ou `budgeted` (budget du mois seul) |
-| `overspent_color` | `red` | Couleur de la barre en cas de dépassement |
 | `sort` | `name` | `name`, `spent`, `balance` ou `none` |
 | `hide_empty` | `false` | Masquer les catégories sans budget ni dépense |
-| `exclude` | `[]` | Catégories à exclure (nom ou entité) |
-| `categories` | `{}` | Nom / icône / couleur par catégorie |
-| `groups` | `[]` | Regroupements |
+| `exclude` | `[]` | Catégories à exclure (nom ou entité), par exemple les revenus |
+| `categories` | `{}` | Nom / icône / couleur par catégorie (aussi dans l'éditeur) |
+| `groups` | `[]` | Regroupements (YAML uniquement) |
 
-Les icônes et couleurs sont devinées d'après le nom de la catégorie (Courses, Essence, Loyer…) et se modifient avec `categories`.
+Les icônes et couleurs sont devinées d'après le nom de la catégorie (Courses, Essence, Loyer…) ; chacune peut être changée catégorie par catégorie.
 
 ```yaml
 type: custom:actual-budget-card
 title: Nos budgets
-decimal_separator: ","
-exclude: [salaires, soldes_de_depart]
+instance: actualbudget
+bar_direction: drain
+item_height: 56
+display: [spent, left]
+exclude: [salaires, starting_balances]
 categories:
-  courses: { icon: mdi:cart, color: purple }
-  loyer:   { name: Loyer, icon: mdi:home, color: brown }
+  courses: { name: Supermarché, icon: mdi:cart, color: orange }
+  loyer:   { color: "#8d6e63" }
 groups:
   - name: Dépenses courantes
     categories: [courses, reception, essence]
